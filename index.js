@@ -1,3 +1,4 @@
+
 const express = require('express');
 const cors = require('cors');
 const pool = require('./db');
@@ -14,7 +15,7 @@ app.use(express.json());
 // 1. GET - Obtener todos los autores
 app.get('/api/autores', async (req, res) => {
   try {
-    const resultado = await pool.query('SELECT * FROM autores ORDER BY nombre');
+    const resultado = await pool.query('SELECT * FROM autores ORDER BY id ASC');
     res.json(resultado.rows);
   } catch (err) {
     res.status(500).json({ error: err.message });
